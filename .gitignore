@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.js.map
+packages/*/dist/
+apps/*/dist/
+apps/desktop/dist-electron/
+
+# Swift build artifacts & compiled binary
+packages/recorder/.build/
+packages/recorder/.swiftpm/
+native/
+
+# Recording output
+output/sessions/
+output/final/
+output/frames/
+apps/desktop/output/
+output.mp4
+events.json
+*.mp4
+*.hevc
+*.m4a
+
+# Electron release builds
+apps/desktop/release/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Logs
+*.log

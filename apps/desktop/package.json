@@ -1,0 +1,44 @@
+{
+  "name": "@screen-record/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "concurrently -k -n main,renderer,electron -c blue,green,yellow \"pnpm build:main --watch\" \"pnpm --filter renderer dev\" \"wait-on http://localhost:5173 && NODE_ENV=development electron .\"",
+    "dev:renderer": "pnpm --filter renderer dev",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build": "pnpm build:main && pnpm --filter renderer build && electron-builder",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@screen-record/effects": "workspace:*",
+    "@screen-record/renderer-engine": "workspace:*",
+    "@screen-record/shared-types": "workspace:*",
+    "@screen-record/timeline": "workspace:*",
+    "electron-log": "^5.1.2",
+    "nanoid": "^5.0.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "concurrently": "^8.2.2",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.4.0",
+    "wait-on": "^9.0.4"
+  },
+  "build": {
+    "appId": "com.autodemo.screen-record",
+    "productName": "AutoDemo",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "entitlements": "entitlements.mac.plist",
+      "entitlementsInherit": "entitlements.mac.plist",
+      "hardenedRuntime": true
+    },
+    "files": [
+      "dist/**/*",
+      "native/**/*"
+    ]
+  }
+}

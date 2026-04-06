@@ -1,0 +1,21 @@
+{
+  "name": "screen-record",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter desktop dev",
+    "build": "pnpm --filter shared-types build && pnpm --filter timeline build && pnpm --filter effects build && pnpm --filter renderer-engine build && pnpm --filter desktop build",
+    "build:swift": "cd packages/recorder && swift build -c release && cp .build/release/Recorder ../../native/recorder && codesign --sign - --force ../../native/recorder",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "electron",
+      "esbuild"
+    ]
+  }
+}
